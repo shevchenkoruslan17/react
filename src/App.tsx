@@ -1,12 +1,16 @@
 
-import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
+import {products} from "./date/productList.ts";
+import MyProduct from "./components/my-product/MyProduct.tsx";
+
 
 function App() {
+
   return (
       <>
-        <MyComponents text={'hello 1'} />
-        {/*{MyComponents({text:'Hello 2'})}*/}
+          {
+              products.map((product, index) => <MyProduct key={index} product={product} />)
+
+          }
       </>
   )
 }
