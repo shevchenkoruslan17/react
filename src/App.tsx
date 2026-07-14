@@ -1,12 +1,13 @@
-import {FamilyComponent} from "./components/family-component/FamilyComponent.tsx";
+import "./App.css";
+import { coursesArray } from "./arrays.ts";
+import Courses from "./components/courses-components/CoursesComponents.tsx";
 
-
-const App = () => {
+function App() {
     return (
-        <>
-          <FamilyComponent/>
-        </>
+        <div className="App">
+            <Courses courses={coursesArray} />
+        </div>
     );
-};
+}
 
 export default App;
