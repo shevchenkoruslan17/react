@@ -1,0 +1,16 @@
+div{
+    background: silver;
+}
+h3{
+    color: darkslategray;
+    font-size:30px;
+    background: silver;
+    margin-bottom: 10px;
+}
+p{
+    color: slategray;
+    font-size: 20px;
+}
+img{
+    width: 100px;
+}
