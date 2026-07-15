@@ -1,14 +1,11 @@
+import UsersComponents from "./components/users-component/UsersComponent.tsx";
 
-import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
+const App = () => {
 
-function App() {
-  return (
-      <>
-        <MyComponents text={'hello 1'} />
-        {/*{MyComponents({text:'Hello 2'})}*/}
-      </>
-  )
+    return (
+        <div>
+            <UsersComponents/>
+        </div>
+    )
 }
-
-export default App
+export default App;
