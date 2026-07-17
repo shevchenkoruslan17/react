@@ -1,14 +1,14 @@
 
 import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
+import {Posts} from "./components/posts-component/Posts.tsx";
+
 
 function App() {
-  return (
-      <>
-        <MyComponents text={'hello 1'} />
-        {/*{MyComponents({text:'Hello 2'})}*/}
-      </>
-  )
+    return (
+        <>
+            <Posts/>
+        </>
+    )
 }
 
 export default App
