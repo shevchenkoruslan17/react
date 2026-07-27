@@ -1,14 +1,11 @@
-
-import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
+import './App.css';
+import {Comments} from "./components/comments-component/Comments.tsx";
 
 function App() {
-  return (
-      <>
-        <MyComponents text={'hello 1'} />
-        {/*{MyComponents({text:'Hello 2'})}*/}
-      </>
-  )
+    return (
+        <div>
+            <Comments/>
+        </div>
+    )
 }
-
-export default App
+export default App;
