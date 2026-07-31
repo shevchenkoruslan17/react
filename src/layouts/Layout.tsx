@@ -1,8 +1,7 @@
 import Menu from "../components/menu/menu.tsx";
 import {Outlet} from "react-router-dom";
 
-
-const MainLayout = () => {
+const Layout = () => {
     return (
         <div>
             <Menu/>
@@ -12,4 +11,4 @@ const MainLayout = () => {
     );
 };
 
-export default MainLayout;
+export default Layout;
