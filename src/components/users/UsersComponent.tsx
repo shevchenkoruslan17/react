@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import  type {IUser} from "../../model/IUser.tsx";
+import  type {IUser} from "../../model/IUser.ts";
 import {userService} from "../../services/api.service.ts";
 
 const UsersComponent = () => {

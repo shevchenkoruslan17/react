@@ -1,5 +1,5 @@
 import type {FC} from "react";
-import type {IUser} from "../../model/IUser";
+import type {IUser} from "../../model/IUser.ts";
 import {Link,useNavigate} from "react-router-dom";
 
 type UserTypeProps = {
@@ -9,11 +9,11 @@ type UserTypeProps = {
 const UserComponent:FC<UserTypeProps> = ({item}) => {
     const navigate = useNavigate();
     const handLeOnClick=()=>{
-        navigate('details',{state:item})
+        navigate('posts/' + item.id,{state:item})
     }
     return(
         <div>
-            <link to={'details'}>{item.username}</link>
+            <Link to={'details'}>{item.username}</Link>
             <button onClick={handLeOnClick}>go to details</button>
 
         </div>

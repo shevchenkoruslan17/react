@@ -1,5 +1,5 @@
-import type{Address} from "./IAddress.tsx";
-import type{Company} from "./ICompany.tsx";
+import type{Address} from "./IAddress.ts";
+import type{Company} from "./ICompany.ts";
 
 export interface IUser {
     id: number;

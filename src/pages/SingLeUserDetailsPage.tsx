@@ -1,5 +1,5 @@
 import {useLocation} from "react-router-dom";
-import type {IUser} from "../model/IUser.tsx";
+import type {IUser} from "../model/IUser.ts";
 
 const SingLeUserDetailsPage =() => {
 

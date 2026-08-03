@@ -1,4 +1,4 @@
-import type {Geo} from "./IGeo.tsx";
+import type {Geo} from "./IGeo.ts";
 
 export interface Address {
     street: string;

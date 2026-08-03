@@ -9,7 +9,9 @@ import SingLeUserDetailsPage from "../pages/SingLeUserDetailsPage.tsx";
     {path:'', element:<Layout/>,
         children:[
             {index:true, element:<HomePage/>},// аналог path:''
-            {path:'users', element:<UsersPage/>},
+            {path:'users', element:<UsersPage/>, children:[
+                    {path:'posts/:userId', element:<PostsPage/>}
+                ]},
             {path: 'users/detalis', element: <SingLeUserDetailsPage/>},
             {path:'posts', element:<PostsPage/>}
 
