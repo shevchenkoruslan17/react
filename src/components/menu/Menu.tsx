@@ -1,21 +1,31 @@
-import {Link} from "react-router";
-import 'Menu.css'
 
-export const Menu = () => {
+import { Link } from 'react-router-dom';
+import './Menu.css';
+
+const Menu = () => {
     return (
-        <ul>
-            <li>
-                <Link to={'/users'}>users</Link>
-            </li>
-            <li>
-                <Link to={'/posts'}>posts</Link>
-            </li>
-            <li>
-                <Link to={'/comments'}>comments</Link>
-            </li>
-            <li>
-                <Link to={'/products'}>products</Link>
-            </li>
-        </ul>
-    )
-}
+        <nav className="menu">
+            <Link to="/users/jsonplaceholder">
+                Users JSONPlaceholder
+            </Link>
+
+            <Link to="/users/dummyjson">
+                Users DummyJSON
+            </Link>
+
+            <Link to="/posts/jsonplaceholder">
+                Posts JSONPlaceholder
+            </Link>
+
+            <Link to="/posts/dummyjson">
+                Posts DummyJSON
+            </Link>
+
+            <Link to="/comments/jsonplaceholder">
+                Comments JSONPlaceholder
+            </Link>
+        </nav>
+    );
+};
+
+export default Menu;

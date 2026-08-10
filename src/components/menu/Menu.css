@@ -1,5 +1,14 @@
-ul{
+.menu {
     display: flex;
-    justify-content: space-evenly;
-    list-style: none;
+    gap: 15px;
+    padding: 20px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #333;
+}
+
+.menu a:hover {
+    text-decoration: underline;
 }
