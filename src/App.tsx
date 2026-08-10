@@ -1,10 +1,12 @@
+import './App.css'
+import {Outlet} from "react-router";
 
-import ProductList from "./components/productList-component/ProductList.tsx";
 
 function App() {
     return (
         <div>
-            <ProductList />
+            This is app component
+            <Outlet/>
         </div>
     );
 }
