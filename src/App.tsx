@@ -1,14 +1,14 @@
+import PaginationComponent from "./components/pagination/PaginationComponent.tsx";
+import Some from "./components/some/Some.tsx";
 
-import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
-
-function App() {
-  return (
-      <>
-        <MyComponents text={'hello 1'} />
-        {/*{MyComponents({text:'Hello 2'})}*/}
-      </>
-  )
+const App= () => {
+    return (
+        <div>
+            <Some/>
+            hello
+            <PaginationComponent/>
+        </div>
+    )
 }
 
 export default App
