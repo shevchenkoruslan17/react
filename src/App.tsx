@@ -1,14 +1,17 @@
 
 import { Routes, Route } from 'react-router-dom';
-import Menu from './components/menu/Menu.tsx';
+import Menu from './components/menu/Menu';
 
-import UsersJsonPlaceholder from './Models/UsersJsonPlaceholder.tsx';
-import UsersDummyJson from './Models/UsersDummyJson';
-import PostsJsonPlaceholder from './Models/PostsJsonPlaceholder';
-import PostsDummyJson from './Models/PostsDummyJson';
-import CommentsJsonPlaceholder from './Models/CommentsJsonPlaceholder';
+import UsersJsonPlaceholder from './Models/users/UsersJsonPlaceholder';
+import UsersDummyJson from './Models/users/UsersDummyJson';
 
-function App() {
+import PostsJsonPlaceholder from './Models/posts/PostsJsonPlaceholder';
+import PostsDummyJson from './Models/posts/PostsDummyJson';
+
+import CommentsJsonPlaceholder from './Models/comments/CommentsJsonPlaceholder';
+import CommentsDummyJson from './Models/comments/CommentsDummyJson';
+
+const App = () => {
     return (
         <>
             <Menu />
@@ -38,9 +41,19 @@ function App() {
                     path="/comments/jsonplaceholder"
                     element={<CommentsJsonPlaceholder/>}
                 />
+
+                <Route
+                    path="/comments/dummyjson"
+                    element={<CommentsDummyJson/>}
+                />
+
+                <Route
+                    path="*"
+                    element={<h1>404 — Page not found</h1>}
+                />
             </Routes>
         </>
     );
-}
+};
 
 export default App;

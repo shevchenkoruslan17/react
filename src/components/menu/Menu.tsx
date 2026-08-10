@@ -1,29 +1,32 @@
-
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import './Menu.css';
 
 const Menu = () => {
     return (
         <nav className="menu">
-            <Link to="/users/jsonplaceholder">
+            <NavLink to="/users/jsonplaceholder">
                 Users JSONPlaceholder
-            </Link>
+            </NavLink>
 
-            <Link to="/users/dummyjson">
+            <NavLink to="/users/dummyjson">
                 Users DummyJSON
-            </Link>
+            </NavLink>
 
-            <Link to="/posts/jsonplaceholder">
+            <NavLink to="/posts/jsonplaceholder">
                 Posts JSONPlaceholder
-            </Link>
+            </NavLink>
 
-            <Link to="/posts/dummyjson">
+            <NavLink to="/posts/dummyjson">
                 Posts DummyJSON
-            </Link>
+            </NavLink>
 
-            <Link to="/comments/jsonplaceholder">
+            <NavLink to="/comments/jsonplaceholder">
                 Comments JSONPlaceholder
-            </Link>
+            </NavLink>
+
+            <NavLink to="/comments/dummyjson">
+                Comments DummyJSON
+            </NavLink>
         </nav>
     );
 };

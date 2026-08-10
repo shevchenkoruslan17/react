@@ -1,7 +1,9 @@
 .menu {
     display: flex;
+    flex-wrap: wrap;
     gap: 15px;
     padding: 20px;
+    border-bottom: 1px solid #ccc;
 }
 
 .menu a {
@@ -9,6 +11,7 @@
     color: #333;
 }
 
-.menu a:hover {
-    text-decoration: underline;
+.menu a.active {
+    font-weight: bold;
+    color: blue;
 }
