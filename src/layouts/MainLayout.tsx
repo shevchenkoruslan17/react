@@ -1,7 +1,15 @@
+import '../App.css';
 import {Outlet} from "react-router";
 
-export const MainLayout = () => {
-    return <div>
-        <Outlet/>
-    </div>
-};
+function MainLayout() {
+
+
+    return (
+        <>
+            main page
+            <Outlet/>
+        </>
+    );
+}
+
+export default MainLayout
