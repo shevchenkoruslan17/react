@@ -1,14 +1,7 @@
-
-import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
+import { ProductsPage} from "./pages/ProductPage.tsx";
 
 function App() {
-  return (
-      <>
-        <MyComponents text={'hello 1'} />
-        {/*{MyComponents({text:'Hello 2'})}*/}
-      </>
-  )
+    return <ProductsPage />;
 }
 
-export default App
+export default App;
