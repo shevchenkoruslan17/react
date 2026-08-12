@@ -7,9 +7,6 @@ export const userService = {
         return await fetch(baseUrl + '/users')
             .then(value => value.json());
     },
-    asd:()=> {
-
-    }
 };
 export const cartService = {
     getCartsOfUser: async (userId: string): Promise<ICartResponseModel> => {
@@ -17,7 +14,4 @@ export const cartService = {
             .then(res => res.json());
 
     },
-    qwe:()=> {
-
-    }
 };
