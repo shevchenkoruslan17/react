@@ -1,13 +1,14 @@
-import PaginationComponent from "./components/pagination/PaginationComponent.tsx";
-import UsersComponent from "./components/some/UsersComponent.tsx";
+import './App.css';
+import FormComponent from "./components/FormComponent";
+import type {FC} from "react";
 
-const App= () => {
+const App: FC = () => {
     return (
-        <div>
-            <UsersComponent/>
-            <PaginationComponent/>
-        </div>
-    )
+        <>
+            <FormComponent/>
+        </>
+
+    );
 }
 
-export default App
+export default App;
