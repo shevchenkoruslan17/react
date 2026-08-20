@@ -1,14 +1,19 @@
 import './App.css';
-import FormComponent from "./components/FormComponent";
-import type {FC} from "react";
+import {useEffect} from "react";
+import {getAllUsers, saveUser} from "./services/user.service.ts";
 
-const App: FC = () => {
+function App() {
+    useEffect(() => {
+        getAllUsers().then(value => console.log(value));
+
+        saveUser({id: 1, name: "John", email: "john@gmail.com"}).then(value => console.log(value));
+    }, []);
+
     return (
         <>
-            <FormComponent/>
-        </>
 
+        </>
     );
 }
 
-export default App;
+export default App
