@@ -1,14 +1,16 @@
-
-import './App.css'
-import MyComponents from "./components/MyComponents.tsx";
+import './App.css';
+import {Outlet} from "react-router";
+import {Menu} from "./components/menu/Menu.tsx";
 
 function App() {
-  return (
-      <>
-        <MyComponents text={'hello 1'} />
-        {/*{MyComponents({text:'Hello 2'})}*/}
-      </>
-  )
+
+
+    return (
+        <>
+            <Menu/>
+            <Outlet/>
+        </>
+    );
 }
 
 export default App
