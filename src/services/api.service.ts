@@ -1,13 +1,19 @@
-import type {IUsersResponse} from "../models/IUsersResponse.ts";
+import  axios from "axios";
+import type {ICar} from "../models/ICar.ts";
 
-const url = 'https://dummyjson.com';
+ const axiosInstance = axios.create({
+    baseURL: 'http://185.69.152.209/carsAPI/v1',
+    headers:{"Content-Type": "application/json"},
+})
 
-export const getUsers = async (page: string): Promise<IUsersResponse> => {
-    const limit = 30;
-    const skip = limit * (+page) - limit;
-    const response = await fetch(url + '/users' + '?skip=' + skip)
-        .then(value => value.json());
+export const getCars = async ():Promise<ICar[]> =>{
+     const axiosResponse =  await axiosInstance.get<ICar[]>("/cars");
+     console.log(axiosResponse);
+     const cars = axiosResponse.data;
+     console.log(cars);
+     return cars;
+}
 
-    return response;
-
+export const addCar = async (car:ICar) =>{
+     await axiosInstance.post('/cars',car);
 }

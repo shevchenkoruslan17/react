@@ -1,16 +1,13 @@
 import {createBrowserRouter} from "react-router";
-import MainLayout from "../layouts/MainLayout.tsx";
-import {PaginationLayout} from "../layouts/PaginationLayout.tsx";
-import {UsersPage} from "../pages/UsersPage.tsx";
+import App from "../App.tsx";
+import {CarsPage} from "../pages/CarsPage.tsx"
+import {CreateCarPage} from "../pages/CreateCarPage.tsx";
 
 export const routes = createBrowserRouter([
     {
-        path: "/", element: <MainLayout/>, children: [
-            {
-                path: 'list', element: <PaginationLayout/>, children: [
-                    {path: 'users', element: <UsersPage/>}
-                ]
-            }
+        path: '/',element: <App/>, children:[
+            {path:'cars',element:<CarsPage/>},
+            {path:'cars/create',element:<CreateCarPage/>}
         ]
     }
-]);
+])
