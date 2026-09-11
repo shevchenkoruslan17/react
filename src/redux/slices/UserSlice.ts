@@ -1,5 +1,5 @@
-import {IUser} from "../../models/IUser.ts";
-import {createAsyncThunk, createSlice, isFulfilled, isRejected, PayloadAction} from "@reduxjs/toolkit";
+import type {IUser} from "../../models/IUser.ts";
+import {createAsyncThunk, createSlice, isFulfilled, isRejected, type PayloadAction,} from "@reduxjs/toolkit";
 
 type UserSliceType = {
     users: IUser[];

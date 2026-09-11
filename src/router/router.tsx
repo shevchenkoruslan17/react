@@ -1,17 +1,17 @@
-import {createBrowserRouter, RouteObject} from "react-router-dom";
-import {MainLayout} from "../layouts/MainLayout.tsx";
+import {createBrowserRouter} from "react-router";
+import App from "../App.tsx";
 import {UsersPage} from "../pages/UsersPage.tsx";
 import {PostsPage} from "../pages/PostsPage.tsx";
-import {UserPage} from "../pages/UserPage.tsx";
+import {CommentsPage} from "../pages/CommentsPage.tsx";
+import {ComplexPage} from "../pages/ComplexPage.tsx";
 
-const routes: RouteObject[] = [
+export const routes = createBrowserRouter([
     {
-        path: '', element: <MainLayout/>, children: [
+        path: "/", element: <App/>, children: [
             {path: 'users', element: <UsersPage/>},
-            {path: 'users/:id', element: <UserPage/>},
             {path: 'posts', element: <PostsPage/>},
+            {path: 'comments', element: <CommentsPage/>},
+            {path: 'complex', element: <ComplexPage/>},
         ]
     }
-
-];
-export const router = createBrowserRouter(routes);
+]);

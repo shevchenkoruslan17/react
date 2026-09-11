@@ -1,27 +1,20 @@
 import {useEffect} from "react";
-import {useAppSelector} from "../redux/hooks/useAppSelector.tsx";
-import {userSliceActions} from "../redux/slices/userSilce.ts";
-import {useAppDispatch} from "../redux/hooks/useAppDispatch.tsx";
+import {useAppDispatch, useAppSelector} from "../redux/store.ts";
+import {userActions} from "../redux/slices/UserSlice.ts";
+import type {IUser} from "../models/IUser.ts";
 
 export const UsersPage = () => {
-    const {users,loadState} = useAppSelector(({userSlice}) => userSlice);
-    const dispatch = useAppDispatch();
 
+    const dispatch = useAppDispatch();
+    const users = useAppSelector((state) => state.userStoreSlice.users);
     useEffect(() => {
-        dispatch(userSliceActions.loadUsers());
+
+        dispatch(userActions.loadUsers());
     }, []);
 
     return (
-        <div>
-            {!loadState && <div>Loading</div>}
-
-            {
-                users.map((user) => {
-                    return <div key={user.id}>{user.name}</div>
-                })
-            }
-
-
-        </div>
+        <>
+            {users.map((user: IUser) => (<div key={user.id}> {user.name}</div>))}
+        </>
     );
 };
