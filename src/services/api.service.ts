@@ -1,20 +1,56 @@
-import axios from "axios";
-import type {ICar} from "../models/ICar.ts";
+import axios from 'axios';
+import type {IUserWithTokens} from "../models/IUserWithTokens.ts";
+import type {IProduct} from "../models/IProduct.ts";
+import type {IProductsResponseModelType} from "../models/IProductsResponseModelType.ts";
+import {retriveLocalStorage} from "./helpers.ts";
+import type {ITokenPair} from "../models/ITokenPair.ts";
+
+type LoginData = {
+    username: string;
+    password: string;
+    expiresInMins: number
+}
 
 const axiosInstance = axios.create({
-    baseURL: 'http://185.69.152.209/carsAPI/v1',
-    headers: {'Content-Type': 'application/json'},
+    baseURL: 'https://dummyjson.com/auth',
+    headers: {}
 });
 
-export const getCars = async (): Promise<ICar[]> => {
-    const axiosResponse = await axiosInstance.get<ICar[]>("/cars");
-    console.log(axiosResponse);
-    const cars = axiosResponse.data;
-    console.log(cars);
-    return cars;
+
+axiosInstance.interceptors.request.use((requestObject) => {
+    if (requestObject.method?.toUpperCase() === 'GET') {
+        requestObject.headers.Authorization = 'Bearer ' + retriveLocalStorage<IUserWithTokens>('user').accessToken
+    }
+    return requestObject;
+
+})
+
+
+export const login = async ({username, password, expiresInMins}: LoginData): Promise<IUserWithTokens> => {
+
+    const {data: userWithTokens} = await axiosInstance.post<IUserWithTokens>('/login', {username, password, expiresInMins});
+    console.log(userWithTokens);
+    localStorage.setItem('user', JSON.stringify(userWithTokens));
+    return userWithTokens;
+}
+
+export const loadAuthProducts = async (): Promise<IProduct[]> => {
+    const {data: {products}} = await axiosInstance.get<IProductsResponseModelType>('/products');
+
+    return products
 }
 
 
-export const addCar = async (car: ICar) => {
-    await axiosInstance.post("/cars", car);
+export const refresh = async () => {
+
+    const iUserWithTokens = retriveLocalStorage<IUserWithTokens>('user');
+    const {data: {accessToken, refreshToken}} = await axiosInstance.post<ITokenPair>('/refresh', {
+        refreshToken: iUserWithTokens.refreshToken,
+        expiresInMin: 1
+    });
+    iUserWithTokens.accessToken = accessToken;
+    iUserWithTokens.refreshToken = refreshToken;
+    localStorage.setItem('user', JSON.stringify(iUserWithTokens));
+
+
 }
