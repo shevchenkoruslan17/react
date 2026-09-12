@@ -1,14 +1,22 @@
 import './App.css';
-import {Outlet} from "react-router";
-import Menu from "./components/menu/Menu.tsx";
+import {useFetch} from "./hooks/useFetch.tsx";
 
 function App() {
+    const users =
+        useFetch<{ id: number, name: string }[]>('https://jsonplaceholder.typicode.com/users');
 
 
     return (
         <>
-            <Menu/>
-            <Outlet/>
+            {
+                users &&
+                users.map((user) => (
+                    <div key={user.id}>
+                        {user.id}: {user.name}
+                    </div>
+                ))
+            }
+
         </>
     );
 }
