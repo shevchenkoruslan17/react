@@ -1,4 +1,4 @@
-export interface IProduct {
+export interface IProduct { // це TypeScript-інтерфейс, який описує структуру об'єкта товару, що приходить з API.
     id: number;
     title: string;
     description: string;
@@ -23,13 +23,13 @@ export interface IProduct {
     thumbnail: string;
 }
 
-interface IDimensions {
+interface IDimensions { //це TypeScript-інтерфейс, який описує структуру об'єкта товару, що приходить з API.
     width: number;
     height: number;
     depth: number;
 }
 
-interface IReviews {
+interface IReviews { //це TypeScript-інтерфейс, який описує структуру об'єкта товару, що приходить з API.
     rating: number;
     comment: string;
     date: string;
@@ -37,7 +37,7 @@ interface IReviews {
     reviewerEmail: string;
 }
 
-interface IMeta {
+interface IMeta { //це TypeScript-інтерфейс, який описує структуру об'єкта товару, що приходить з API.
     createdAt: string;
     updatedAt: string;
     barcode: string;

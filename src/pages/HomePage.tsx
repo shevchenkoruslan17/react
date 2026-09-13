@@ -1,8 +1,8 @@
-export const HomePage = () => {
+export const HomePage = () => {//створює функціональний компонент HomePage та одразу експортує його.
     return (
         <>
 
-            home page
+            home page    //виводить текст home page на сторінку
 
         </>
     );
