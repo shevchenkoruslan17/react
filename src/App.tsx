@@ -1,24 +1,25 @@
-import { ThemeProvider, useTheme } from "./context/ThemeContext";
-import Header from "./components/header/Header.tsx";
-import Main from "./components/main/Main.tsx";
+import './App.css';
+// Підключаємо CSSфайл App.css.
 
-const AppContent = () => {
-    const { theme } = useTheme();
-
-    return (
-        <div className={`app ${theme}`}>
-            <Header />
-            <Main />
-        </div>
-    );
-};
+import {Outlet} from "react-router";
+// Імпортуємо Outlet з React Router.
+// Outlet спеціальний компонент,
+// який показує дочірній маршрут.
 
 function App() {
-    return (
-        <ThemeProvider>
-            <AppContent />
-        </ThemeProvider>
-    );
-}
+    // Створюємо React-компонент App.
+    // App батьківський компонент
+    // для дочірніх сторінок маршрутизації.
 
-export default App;
+    return (
+        // return визначає що саме компонент App поверне на сторінку.
+        <>
+            <Outlet/>
+        </>
+    );
+    // Outlet — ГОЛОВНА частина цього компонента React Router визначає, який дочірній маршрут зараз відкритий,
+// і вставляє відповідний компонент сюди.
+}
+export default App
+// Експортуємо App за замовчуванням.
+// Завдяки цьому в router.tsx можемо написати:
