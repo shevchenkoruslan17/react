@@ -1,35 +1,34 @@
 const baseUrl = 'https://jsonplaceholder.typicode.com';
 // Зберігаємо базову адресу API в окремій константі.
-// Щоб не писати повну адресу в кожному запиті.
+// Завдяки цьому не потрібно повторювати повну адресу
+// під час виконання кожного HTTP-запиту.
 
-// export const userService = {
-//     getAllUsers: async (): Promise<IUser[]> => {
-//         const users = await fetch(baseUrl + '/users')
-//             .then(value => value.json());
-//         console.log(users);
-//         return users;
-//     }
-// }
-// const postService = {}
-// const commentService = {}
+// Старий варіант сервісу для отримання користувачів.
+// Залишений як приклад прямого використання fetch.
 
 export const getAll = async <T>(endpoint: string) => {
     // Створюємо та експортуємо універсальну асинхронну функцію getAll().
-    // export означає, що її можна імпортувати в інших файлах.
-    // async означає, що функція працює асинхронно і повертає Promise.
-    // <T> — це GENERIC.
-    // endpoint — параметр функції.
-    // Він містить частину URL після baseUrl.
+    // export дозволяє використовувати цю функцію в інших файлах.
+    // async означає, що функція працює асинхронно
+    // та повертає Promise.
+    // <T> — generic TypeScript, який дозволяє вказати тип
+    // даних, які ми очікуємо отримати від API.
+    // endpoint — параметр функції з адресою конкретного ресурсу API.
+    // Наприклад: '/users' або '/posts'.
 
     const responseResult = await fetch(`${baseUrl}${endpoint}`)
-        // fetch() виконує HTTP-запит.
+        // fetch() виконує HTTP-запит до API.
+        // Тут baseUrl та endpoint об'єднуються в повну адресу запиту.
 
         .then((response: Response) => response.json());
-    // .then() виконається після того як fetch отримає HTTP-відповідь.
-    // response об'єкт відповіді сервера.
+        // Після отримання відповіді виконується .then().
+        // response — об'єкт HTTP-відповіді сервера.
+        // response.json() перетворює JSON-відповідь сервера
+        // на JavaScript-значення.
 
     return responseResult as T;
     // Повертаємо отримані дані з функції.
-    // "as T" — це TypeScript type assertion.
-
+    // "as T" — TypeScript type assertion.
+    // Він повідомляє TypeScript, що отримані дані потрібно
+    // розглядати як тип T.
 }
